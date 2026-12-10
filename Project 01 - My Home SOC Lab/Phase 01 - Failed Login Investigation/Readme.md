@@ -54,6 +54,8 @@ Checked whether the Windows Security event log was enabled.
 
 ### 2. Identify Failed Login Events
 
+![First Image](https://github.com/Jeewaka15/SOC-Information-Security-Projects/blob/66c90a47c67596f03df460f7acd443d71077ba10/Project%2001%20-%20My%20Home%20SOC%20Lab/Phase%2001%20-%20Failed%20Login%20Investigation/Evidence/Identifying%20Failed%20Login%20Events.PNG)
+
 Used PowerShell to retrieve Event ID 4625.
 
 ```powershell
@@ -65,6 +67,8 @@ Get-WinEvent -FilterHashtable @{
 
 ### 3. Investigate Events in Wazuh
 
+![Second Image](https://github.com/Jeewaka15/SOC-Information-Security-Projects/blob/66c90a47c67596f03df460f7acd443d71077ba10/Project%2001%20-%20My%20Home%20SOC%20Lab/Phase%2001%20-%20Failed%20Login%20Investigation/Evidence/Read%20%20a%20Event.PNG)
+
 Used Wazuh Threat Hunting with the following query:
 
 ```text
@@ -72,6 +76,8 @@ data.win.system.eventID: "4625"
 ```
 
 ### 4. Analyse Authentication Details
+
+![Third Image](https://github.com/Jeewaka15/SOC-Information-Security-Projects/blob/66c90a47c67596f03df460f7acd443d71077ba10/Project%2001%20-%20My%20Home%20SOC%20Lab/Phase%2001%20-%20Failed%20Login%20Investigation/Evidence/Checking%20TargetUser%20and%20LogonType.PNG)
 
 Investigated the following fields:
 
@@ -87,6 +93,8 @@ Investigated the following fields:
 Grouped failed login events by target username and examined their timestamps.
 
 ### 6. Correlate Successful Logons
+
+![Fourth Image](https://github.com/Jeewaka15/SOC-Information-Security-Projects/blob/66c90a47c67596f03df460f7acd443d71077ba10/Project%2001%20-%20My%20Home%20SOC%20Lab/Phase%2001%20-%20Failed%20Login%20Investigation/Evidence/Successfull%20Logins.PNG)
 
 Investigated Windows Event ID 4624 to identify successful logon activity.
 
