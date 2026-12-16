@@ -1,4 +1,4 @@
-# Phase 03.2 – Suspicious PowerShell Execution
+# Project 01.2 – Suspicious PowerShell Execution
 
 ## Objective
 To monitor PowerShell process execution using Sysmon and Wazuh and understand how process creation events can be investigated.
